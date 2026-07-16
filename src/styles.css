@@ -1,0 +1,223 @@
+/* このファイルは「見た目（色・大きさ・配置）」だけを担当します。
+   コードの動きとは分けておくことで、デザインを直したいときはここだけ見ればOKです。 */
+
+/* :root は「アプリ全体で使う色の名前」をまとめて決める場所です。
+   ここの色を変えるだけで、アプリ全体の雰囲気を一括で変えられます。 */
+:root {
+  --expired: #e53935;   /* 期限切れ … 赤 */
+  --today:   #fb8c00;   /* 今日     … オレンジ */
+  --tomorrow:#fdd835;   /* 明日     … 黄 */
+  --future:  #90a4ae;   /* まだ先   … グレー */
+  --bg:      #f4f5f7;   /* 背景色 */
+  --card-bg: #ffffff;   /* カードの背景 */
+  --text:    #263238;   /* 文字色 */
+  --accent:  #e8491d;   /* アクセント（見出しやボタン） */
+}
+
+/* すべての要素の余白を初期化し、大きさ計算を分かりやすくする定番の設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* アプリ全体の枠。スマホ幅に合わせつつ、PCでは中央に寄せます */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ===== ヘッダー ===== */
+.app-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 20px 16px;
+  text-align: center;
+  position: sticky; /* スクロールしても上に貼り付く */
+  top: 0;
+  z-index: 10;
+}
+.app-header h1 {
+  font-size: 1.3rem;
+}
+.subtitle {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.app-main {
+  padding: 16px;
+}
+
+/* ===== 登録フォーム ===== */
+.item-form {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+.field {
+  display: block;
+  margin-bottom: 12px;
+}
+.field span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #546e7a;
+}
+.field input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  background: #fff;
+}
+/* 指で押しやすいように、大きめのボタンにします */
+.btn-add {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-add:active {
+  opacity: 0.85;
+}
+
+/* ===== リストの見出し ===== */
+.list-section {
+  margin-bottom: 24px;
+}
+.list-title {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.count {
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: #78909c;
+  background: #eceff1;
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+.empty {
+  font-size: 0.85rem;
+  color: #90a4ae;
+  padding: 8px 4px;
+}
+
+/* ===== 商品カード ===== */
+.card-list {
+  list-style: none; /* 「・」の点を消す */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  /* 左端の太い色帯で、期限の緊急度をひと目で分かるようにします。
+     この色は下の status-○○ で上書きします。 */
+  border-left: 8px solid var(--future);
+}
+/* 期限の状態ごとに、左帯の色を変える（色分けの本体） */
+.card.status-expired  { border-left-color: var(--expired); }
+.card.status-today    { border-left-color: var(--today); }
+.card.status-tomorrow { border-left-color: var(--tomorrow); }
+.card.status-future   { border-left-color: var(--future); }
+
+/* 値引き済みは薄く表示して、対応が済んだことを見た目でも分かるようにします */
+.card.done {
+  opacity: 0.55;
+}
+.card.done .card-name {
+  text-decoration: line-through;
+}
+
+/* チェックボックスは押しやすいよう大きめに */
+.check {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.card-body {
+  flex: 1; /* 残りの幅いっぱいに広げる */
+  min-width: 0;
+}
+.card-name {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.expiry {
+  font-size: 0.75rem;
+  color: #78909c;
+}
+.card-place {
+  font-size: 0.8rem;
+  color: #546e7a;
+  margin-top: 4px;
+}
+
+/* 期限バッジ（今日が期限 など）。状態色を文字色に反映します */
+.badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--future);
+}
+.status-expired  .badge { background: var(--expired); }
+.status-today    .badge { background: var(--today); }
+/* 明日（黄）は白文字だと読みにくいので、文字を濃い色にします */
+.status-tomorrow .badge { background: var(--tomorrow); color: #5d4037; }
+.status-future   .badge { background: var(--future); }
+
+/* 削除ボタン */
+.btn-delete {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.5;
+  padding: 4px;
+}
+.btn-delete:active {
+  opacity: 1;
+}
